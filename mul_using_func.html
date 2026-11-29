@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Activity - Multiplication Using Function</title>
+</head>
+
+<body>
+    <button onclick="product(4)">Click me!</button>
+    <p id="result"></p>
+    <script>
+        function product(num1, num2) {
+            if(num2 === undefined){
+                alert("The value of Number 2 is undefined");
+                num2 = 5;
+            }
+            var result = num1 * num2;
+        document.getElementById("result").innerHTML = result;
+        }
+    </script>
+</body>
+
+</html>
