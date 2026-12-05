@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Methods and Loops</title>
+</head>
+
+<body>
+    <h2>Methods and Loops</h2>
+    <p>Numbers from 1 to 10</p>
+    <p id="numbers"></p>
+    <p id="random"></p>
+    <p id="day"></p>
+    <script>
+        var str = "";
+        for (var i = 1; i <= 10; i++) {
+            str += i + "<br>";
+        }
+        document.getElementById("numbers").innerHTML = str;
+        var randomNumber = Math.floor(Math.random() * 100);
+        document.getElementById("random").innerHTML = "The random number is " + randomNumber;
+        var today = new Date().getDay();
+        document.getElementById("day").innerHTML = "Today's day number is " + today;
+    </script>
+
+</body>
+
+</html>
