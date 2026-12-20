@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Birthday Countdown Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            text-align: center;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 480px;
+            background: white;
+            border: 4px solid #ff6f91;
+            border-radius: 20px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #ff477e;
+        }
+
+        button {
+            background: #ff477e;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 25px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .box {
+            background: #fff0f5;
+            border: 2px dashed #ff6f91;
+            border-radius: 12px;
+            padding: 10px;
+            margin-top: 12px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>&#127874; My Birthday Countdown Checker</h1>
+        <button onclick="checkCountdown()">Check Countdown</button>
+        <div class="box">
+            <h3>Missing Details</h3>
+            <p id="missing">(Part 1 fills this)</p>
+        </div>
+        <div class="box">
+            <h3>Greeting</h3>
+            <p id="greeting">(Part 2 fills this)</p>
+        </div>
+        <div class="box">
+            <h3>Days Left</h3>
+            <p id="message">(Part 3 fills this)</p>
+        </div>
+        <div class="box">
+            <h3>Countdown</h3>
+            <p id="countdown">(Part 4 fills this)</p>
+        </div>
+    </div>
+    <script>
+        function checkCountdown() {
+            let friendName = "Zara";
+            let daysLeft = 3;
+            let giftIdea = null;
+            let cakeFlavour = undefined;
+            document.getElementById("missing").innerHTML = "Gift idea: " + giftIdea + ", Cake flavour: " + cakeFlavour;
+            let hour = new Date().getHours();
+            let greeting = "";
+            if (hour < 12) {
+                greeting = "Good morning, " + friendName + "!";
+            } else if (hour < 17) {
+                greeting = "Good afternoon, " + friendName + "!";
+            } else {
+                greeting = "Good evening, " + friendName + "!";
+            }
+            document.getElementById("greeting").innerHTML = greeting;
+            let message = "";
+            if (daysLeft == 0) {
+                message = "Today is the party!";
+            } else if (daysLeft == 1) {
+                message = "Tomorrow is the party!";
+            } else {
+                message = "Days left: " + daysLeft;
+            }
+            document.getElementById("message").innerHTML = message;
+            let countdownText = "";
+            let countdownDays = daysLeft;
+            while (countdownDays >= 1) {
+                countdownText += "Days left: " + countdownDays + "<br>";
+                countdownDays--;
+            }
+            countdownText += "Party time!";
+            document.getElementById("countdown").innerHTML = countdownText;
+        }
+    </script>
+</body>
+
+</html>
